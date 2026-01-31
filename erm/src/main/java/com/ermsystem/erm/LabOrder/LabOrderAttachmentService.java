@@ -33,7 +33,7 @@ public class LabOrderAttachmentService {
                     .filename(file.getOriginalFilename())
                     .contentType(file.getContentType() == null ? MediaType.APPLICATION_OCTET_STREAM_VALUE : file.getContentType())
                     .fileSize(file.getSize())
-                    .data(file.getBytes()) // ✅ byte[] goes here
+                    .data(file.getBytes()) //  byte[] goes here
                     .labOrder(labOrder)
                     .build();
 

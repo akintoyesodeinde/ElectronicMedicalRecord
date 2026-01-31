@@ -35,8 +35,8 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         final String token = header.substring(7);
         try {
             var claims = jwtService.parseClaims(token).getBody();
-            String subject = claims.getSubject();
-            String email = claims.get("email", String.class);
+            String email = claims.getSubject();
+            //String email = claims.get("email", String.class);
             if (email != null && SecurityContextHolder.getContext().getAuthentication() == null) {
                 UserDetails userDetails = userDetailsService.loadUserByUsername(email);
                 if (!claims.getExpiration().before(new java.util.Date())) {
@@ -52,4 +52,9 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         chain.doFilter(request,response);
     }
 }
+
+
+
+
+
 

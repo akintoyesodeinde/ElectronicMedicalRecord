@@ -23,7 +23,7 @@ public class WebConfig {
     private String frontendUrl;
 
     /**
-     * ✅ CORS configuration for React (Vite)
+     * CORS configuration for React (Vite)
      */
     @Bean
     public WebMvcConfigurer corsConfigurer() {

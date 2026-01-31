@@ -32,7 +32,7 @@ public class JwtService {
         // include roles and permissions as strings:
         claims.put("roles", user.getRoles().stream().map(r->r.getName()).collect(Collectors.toList()));
         var jws = Jwts.builder()
-                .setSubject(String.valueOf(user.getId()))
+                .setSubject(user.getEmail())
                 .setClaims(claims)
                 .setIssuedAt(new Date())
                 .setExpiration(exp)
@@ -55,7 +55,28 @@ public class JwtService {
     public Jws<Claims> parseClaims(String token) {
         return Jwts.parserBuilder()
                 .setSigningKey(getSigningKey())
-                .build().parseClaimsJws(token);
+                .build()
+                .parseClaimsJws(token);
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
